@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#263d2d">
+<title>Vino's Minecraft Links</title>
+<style>
+:root{--bg:#17251b;--panel:#263d2d;--panel2:#304b36;--accent:#8fbd62;--text:#f2f5e9;--muted:#c2d0b8;--line:#49654b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font-family:system-ui,Segoe UI,sans-serif;background:linear-gradient(#142018dd,#142018f2),repeating-linear-gradient(0deg,#263d2d 0 32px,#2b4330 32px 64px);background-attachment:fixed}
+.wrap{width:min(760px,calc(100% - 28px));margin:32px auto 60px}.hero{text-align:center;padding:28px 18px 22px;background:linear-gradient(135deg,#304b36,#1e3024);border:2px solid var(--line);box-shadow:0 8px 0 #0d1710;border-radius:8px}
+.avatar{width:84px;height:84px;margin:auto auto 12px;display:grid;place-items:center;background:#789c4e;border:4px solid #b5d58b;box-shadow:inset 0 0 0 4px #52733a;font-size:42px}
+h1{margin:8px 0;font-size:clamp(25px,6vw,36px);letter-spacing:.5px;text-shadow:3px 3px #18251b} .subtitle{margin:0;color:var(--muted)}
+.toolbar{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+button,.btn{border:2px solid #66884c;background:#456a3b;color:white;padding:10px 14px;font-weight:700;border-radius:5px;cursor:pointer;text-decoration:none;font-size:14px;box-shadow:0 3px 0 #18251b}
+button.secondary{background:#304536;border-color:#526c55}button:hover,.btn:hover{filter:brightness(1.12)}
+.section{margin-top:18px;background:#1d3023;border:2px solid var(--line);border-radius:7px;padding:16px;box-shadow:0 5px 0 #0d1710}
+.section h2{margin:0 0 12px;font-size:18px;color:#c7e49e}
+.links{display:grid;gap:10px}.link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;background:var(--panel2);border:1px solid #587356;border-left:6px solid var(--accent);border-radius:5px;color:white;text-decoration:none;font-weight:700;overflow-wrap:anywhere}.link small{display:block;color:#d0ddc7;font-weight:400;margin-top:3px}.link:hover{background:#3b5b40}
+.editor{display:none}.editor.show{display:block}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:13px;color:var(--muted)}input{width:100%;padding:11px;border:1px solid #668064;border-radius:5px;background:#101c14;color:white;font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.hint{font-size:12px;color:var(--muted);line-height:1.5}.item-actions{display:flex;gap:6px}.item-actions button{padding:6px 9px;font-size:12px}.empty{color:var(--muted);font-size:14px}.footer{text-align:center;color:#aebda7;font-size:12px;margin-top:22px}
+body.public .owner-only{display:none!important}
+@media(max-width:520px){.row{grid-template-columns:1fr}.wrap{margin-top:14px}.hero{padding:22px 12px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+  <div class="avatar" aria-hidden="true">⛏️</div>
+  <h1 id="siteTitle">Vino's Minecraft Links</h1>
+  <p class="subtitle" id="siteSubtitle">My world • My links • My adventures</p>
+</header>
+<div class="toolbar owner-only">
+  <button id="editToggle">✏️ Edit website</button>
+  <button class="secondary" id="publicToggle">👁️ Preview public page</button>
+  <button class="secondary" id="exportBtn">⬇ Backup links</button>
+  <button class="secondary" id="importBtn">⬆ Restore backup</button>
+  <input id="importFile" type="file" accept="application/json" hidden>
+</div>
+<section class="section">
+  <h2>🌿 Social Media & Community</h2>
+  <div class="links" id="socialLinks"></div>
+</section>
+<section class="section">
+  <h2>🎮 Game Links</h2>
+  <div class="links" id="gameLinks"></div>
+  <p class="empty" id="gameEmpty" hidden>Belum ada link game. Tambahkan melalui menu edit website.</p>
+</section>
+<section class="section editor owner-only" id="editor">
+  <h2>🛠️ Website Editor</h2>
+  <div class="field"><label>Nama / judul website</label><input id="titleInput" maxlength="55"></div>
+  <div class="field"><label>Deskripsi singkat</label><input id="subtitleInput" maxlength="100"></div>
+  <div class="field"><label>Nama link</label><input id="nameInput" placeholder="Contoh: Minecraft Server"></div>
+  <div class="field"><label>URL link lengkap (awali dengan https://)</label><input id="urlInput" placeholder="https://..."></div>
+  <div class="row">
+    <div class="field"><label>Kategori</label><select id="categoryInput"><option value="social">Social / Community</option><option value="game">Game</option></select></div>
+    <div class="field"><label>Ikon / emoji (opsional)</label><input id="iconInput" maxlength="5" placeholder="🎮"></div>
+  </div>
+  <div class="actions">
+    <button id="addBtn">＋ Add link</button>
+    <button class="secondary" id="saveProfile">Save title</button>
+    <button class="secondary" id="closeEditor">Close editor</button>
+  </div>
+  <p class="hint">Perubahan disimpan di browser/perangkat ini. Untuk memindahkan link ke perangkat lain, pilih “Backup links”, lalu restore file backup di perangkat tujuan. Link publik akan menampilkan halaman tanpa tombol edit.</p>
+  <div id="manageList" class="links" style="margin-top:14px"></div>
+</section>
+<p class="footer">Crafted for Vino • Minecraft-inspired link page</p>
+</main>
+<script>
+const defaults=[
+{id:1,name:"Instagram — First Account",url:"https://www.instagram.com/vino_65a?gwpx=OXN1YnlzcXRtOWV3",category:"social",icon:"📸"},
+{id:2,name:"Instagram — Second Account",url:"https://www.instagram.com/by.vince.life?bqrl=ZWZyaXpsNGV4cTQx",category:"social",icon:"📸"},
+{id:3,name:"TikTok — First Account",url:"https://www.tiktok.com/@vino_7a?_r=1&_t=ZS-9Bx97slKJKW",category:"social",icon:"🎵"},
+{id:4,name:"WhatsApp Channel — By Vince",url:"https://whatsapp.com/channel/0029Vb90N8Q5PO17Ji40Hw3E",category:"social",icon:"💬"}
+];
+let data=load();
+function load(){try{const x=JSON.parse(localStorage.getItem("vinoMinecraftLinks"));return x&&Array.isArray(x.links)?x:{title:"Vino's Minecraft Links",subtitle:"My world • My links • My adventures",links:defaults}}catch(e){return {title:"Vino's Minecraft Links",subtitle:"My world • My links • My adventures",links:defaults}}}
+function persist(){localStorage.setItem("vinoMinecraftLinks",JSON.stringify(data));render()}
+function safeUrl(v){try{const u=new URL(v);return ["http:","https:"].includes(u.protocol)?u.href:null}catch(e){return null}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+ document.getElementById("siteTitle").textContent=data.title;
+ document.getElementById("siteSubtitle").textContent=data.subtitle;
+ document.getElementById("titleInput").value=data.title;
+ document.getElementById("subtitleInput").value=data.subtitle;
+ const draw=(cat,id)=>{const arr=data.links.filter(x=>x.category===cat);document.getElementById(id).innerHTML=arr.length?arr.map(x=>{const url=safeUrl(x.url);return url?`<a class="link" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span>${esc(x.icon||"🔗")} ${esc(x.name)}</span><span>↗</span></a>`:""}).join(""):'<p class="empty">Belum ada link.</p>'};
+ draw("social","socialLinks");draw("game","gameLinks");
+ document.getElementById("gameEmpty").hidden=data.links.some(x=>x.category==="game");
+ document.getElementById("manageList").innerHTML=data.links.map(x=>`<div class="link"><span>${esc(x.icon||"🔗")} ${esc(x.name)}<small>${esc(x.url)}</small></span><span class="item-actions"><button onclick="editLink(${x.id})" class="secondary">Edit</button><button onclick="deleteLink(${x.id})">Hapus</button></span></div>`).join("");
+}
+function editLink(id){const x=data.links.find(a=>a.id===id);if(!x)return;document.getElementById("nameInput").value=x.name;document.getElementById("urlInput").value=x.url;document.getElementById("categoryInput").value=x.category;document.getElementById("iconInput").value=x.icon||"";document.getElementById("addBtn").textContent="Save changes";document.getElementById("addBtn").dataset.edit=id;document.getElementById("editor").classList.add("show");}
+function deleteLink(id){if(confirm("Hapus link ini?")){data.links=data.links.filter(x=>x.id!==id);persist()}}
+document.getElementById("editToggle").onclick=()=>document.getElementById("editor").classList.toggle("show");
+document.getElementById("closeEditor").onclick=()=>document.getElementById("editor").classList.remove("show");
+document.getElementById("saveProfile").onclick=()=>{data.title=document.getElementById("titleInput").value.trim()||"My Links";data.subtitle=document.getElementById("subtitleInput").value.trim();persist()};
+document.getElementById("addBtn").onclick=()=>{
+ const name=document.getElementById("nameInput").value.trim(),url=safeUrl(document.getElementById("urlInput").value.trim());
+ if(!name||!url){alert("Isi nama dan URL valid (https://) terlebih dahulu.");return}
+ const id=document.getElementById("addBtn").dataset.edit,entry={id:id?Number(id):Date.now(),name,url,category:document.getElementById("categoryInput").value,icon:document.getElementById("iconInput").value.trim()||"🔗"};
+ if(id){data.links=data.links.map(x=>x.id===Number(id)?entry:x);delete document.getElementById("addBtn").dataset.edit;document.getElementById("addBtn").textContent="＋ Add link"}else data.links.push(entry);
+ ["nameInput","urlInput","iconInput"].forEach(k=>document.getElementById(k).value="");persist();
+};
+document.getElementById("publicToggle").onclick=()=>{document.body.classList.toggle("public");document.getElementById("publicToggle").textContent=document.body.classList.contains("public")?"✏️ Back to owner view":"👁️ Preview public page"};
+document.getElementById("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="vino-links-backup.json";a.click();URL.revokeObjectURL(a.href)};
+document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
+document.getElementById("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x.links))throw 0;data=x;persist();alert("Backup berhasil dipulihkan.")}catch(err){alert("File backup tidak valid.")}e.target.value=""};
+render();
+</script>
+</body></html>
